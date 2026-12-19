@@ -136,18 +136,15 @@ jobs:
           echo "$HASH  $NAME" > "dist/$NAME.sha256"
       - name: 压缩产物（Windows）
         if: runner.os == 'Windows'
-        shell: bash
+        shell: pwsh
         run: |
-          set -euo pipefail
-          VER=$(python -c "from logiclab.version import __version__; print(__version__)")
-          NAME="LogicLab-$VER-win64.zip"
-          ( cd dist && zip -qr "$NAME" LogicLab )
-          if command -v sha256sum >/dev/null 2>&1; then
-            HASH=$(sha256sum "dist/$NAME" | cut -d' ' -f1)
-          else
-            HASH=$(powershell -NoProfile -Command "(Get-FileHash 'dist/$NAME' -Algorithm SHA256).Hash.ToLower()")
-          fi
-          echo "$HASH  $NAME" > "dist/$NAME.sha256"
+          $ErrorActionPreference = 'Stop'
+          $ver = (python -c "from logiclab.version import __version__; print(__version__)").Trim()
+          $name = "LogicLab-$ver-win64.zip"
+          python -c "import shutil; shutil.make_archive('dist/LogicLab-$ver-win64', 'zip', 'dist', 'LogicLab')"
+          $hash = (Get-FileHash "dist/$name" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name" | Set-Content -Path "dist/$name.sha256" -Encoding ascii
+          Write-Host "built $name ($([math]::Round((Get-Item "dist/$name").Length / 1MB, 1)) MB) sha256=$hash"
       - uses: actions/upload-artifact@v4
         with:
           name: LogicLab-${{ runner.os }}
