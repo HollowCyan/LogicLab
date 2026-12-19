@@ -52,24 +52,28 @@ class CheckResult:
 def resolve_core_dll() -> str | None:
     """与 sim_bridge 保持一致的 DLL 搜索顺序。"""
     env = os.environ.get("LOGICLAB_CORE")
-    candidates: list[str] = []
+    candidates = []
     if env:
         candidates.append(env)
     here = Path(__file__).resolve().parent
-    candidates.append(str(here / "_bin" / "logiclab_core.dll"))
-    candidates.append(str(here / "logiclab_core.dll"))
+    for _name in ("logiclab_core.dll", "logiclab_core.dylib", "logiclab_core.so"):
+        candidates.append(str(here / "_bin" / _name))
+        candidates.append(str(here / _name))
     if getattr(sys, "frozen", False):
         exe_dir = Path(sys.executable).resolve().parent
         meipass = Path(getattr(sys, "_MEIPASS", exe_dir))
-        candidates += [
-            str(meipass / "logiclab_core.dll"),
-            str(exe_dir / "logiclab_core.dll"),
-            str(exe_dir / "_internal" / "logiclab_core.dll"),
-        ]
+        for _name in ("logiclab_core.dll", "logiclab_core.dylib", "logiclab_core.so"):
+            candidates += [
+                str(meipass / _name),
+                str(exe_dir / _name),
+                str(exe_dir / "_internal" / _name),
+            ]
     else:
+        for _name in ("logiclab_core.dll", "logiclab_core.dylib", "logiclab_core.so"):
+            candidates.append(str(ROOT / "build" / _name))
         candidates += [
-            str(ROOT / "build" / "logiclab_core.dll"),
             str(ROOT / "build" / "liblogiclab_core.so"),
+            str(ROOT / "build" / "liblogiclab_core.dylib"),
         ]
     for path in candidates:
         if path and Path(path).is_file():

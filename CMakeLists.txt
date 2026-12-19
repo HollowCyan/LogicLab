@@ -15,12 +15,12 @@ option(LOGICLAB_ENABLE_LTO "Enable link-time optimization" OFF)
 # ---- Compiler flags ----
 if(MSVC)
     add_compile_options(/W4 /permissive- /Zc:__cplusplus)
-    if(LOGICLAB_ENABLE_SIMD)
+    if(LOGICLAB_ENABLE_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|x86_64|X86|i.86")
         add_compile_options(/arch:AVX2)
     endif()
 else()
     add_compile_options(-Wall -Wextra -Wpedantic -Werror=return-type)
-    if(LOGICLAB_ENABLE_SIMD)
+    if(LOGICLAB_ENABLE_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64|i.86)$")
         add_compile_options(-mavx2 -mfma -msse4.2)
     endif()
 endif()
@@ -46,19 +46,14 @@ if(WIN32)
     target_compile_definitions(logiclab_core PRIVATE LOGICLAB_CORE_EXPORTS)
 endif()
 
-# ---- Tests (GoogleTest) ----
+# ---- Tests (C ABI smoke test, no external dependencies) ----
 if(LOGICLAB_BUILD_TESTS)
     enable_testing()
-    find_package(GTest CONFIG QUIET)
-    if(NOT GTest_FOUND)
-        include(FetchContent)
-        FetchContent_Declare(googletest
-            URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
-        )
-        set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
-        FetchContent_MakeAvailable(googletest)
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/cpp/CMakeLists.txt)
+        add_subdirectory(tests/cpp)
+    else()
+        message(STATUS "  tests/cpp not found - skipping C++ tests")
     endif()
-    add_subdirectory(tests/cpp)
 endif()
 
 # ---- Python package ----
