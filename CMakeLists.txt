@@ -45,6 +45,12 @@ set_target_properties(logiclab_core PROPERTIES
 if(WIN32)
     target_compile_definitions(logiclab_core PRIVATE LOGICLAB_CORE_EXPORTS)
 endif()
+if(MINGW)
+    # Self-contained core DLL: do not require libgcc / libstdc++ / winpthread DLLs at runtime.
+    target_link_options(logiclab_core PRIVATE
+        -static -static-libgcc -static-libstdc++
+    )
+endif()
 
 # ---- Tests (C ABI smoke test, no external dependencies) ----
 if(LOGICLAB_BUILD_TESTS)
