@@ -55,6 +55,13 @@ jobs:
       - name: 构建 C++ 内核（跨平台）
         shell: bash
         run: python tools/build_core.py
+      - name: 将 MinGW 运行库加入 PATH（Windows）
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          for d in /c/mingw64/bin /c/msys64/mingw64/bin; do
+            if [ -d "$d" ]; then echo "$(cygpath -w "$d")" >> "$GITHUB_PATH"; fi
+          done
       - name: pytest（无头）
         env:
           QT_QPA_PLATFORM: offscreen
