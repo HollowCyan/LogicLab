@@ -3,6 +3,9 @@
 **可视化数字逻辑仿真与教学平台** —— 拖拽搭电路，0/1/X/Z 四值逻辑实时仿真，真值表 ⇄ 电路双向，一键验证闭环，导出可综合 Verilog。
 
 [![version](https://img.shields.io/badge/version-4.1.0-4f9cf9)](https://github.com/HollowCyan/LogicLab/releases/latest)
+[![CI](https://github.com/HollowCyan/LogicLab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HollowCyan/LogicLab/actions/workflows/ci.yml)
+[![Pages](https://github.com/HollowCyan/LogicLab/actions/workflows/pages.yml/badge.svg?branch=main)](https://hollowcyan.github.io/LogicLab/)
+[![stars](https://img.shields.io/github/stars/HollowCyan/LogicLab?style=social)](https://github.com/HollowCyan/LogicLab/stargazers)
 [![license](https://img.shields.io/badge/license-MIT-33d69f)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-4f9cf9)](https://github.com/HollowCyan/LogicLab/releases/latest)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml)
