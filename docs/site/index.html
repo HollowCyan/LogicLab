@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicLab 4.1.0 —— 可视化数字逻辑仿真与教学平台</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#161d2c; --panel2:#1d2537; --line:#2a3448;
+    --fg:#e8edf7; --muted:#9aa8c2; --accent:#4f9cf9; --accent2:#33d69f;
+    --warn:#f2b544; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font:16px/1.7 "Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:64px 0 40px;text-align:center;background:
+    radial-gradient(900px 380px at 50% -80px,rgba(79,156,249,.28),transparent 70%)}
+  .logo{font-size:40px;font-weight:800;letter-spacing:1px}
+  .logo span{color:var(--accent)}
+  .ver{display:inline-block;margin-left:10px;font-size:14px;font-weight:600;color:var(--accent2);
+    border:1px solid rgba(51,214,159,.5);border-radius:999px;padding:2px 12px;vertical-align:middle}
+  .tagline{margin:14px auto 0;max-width:640px;color:var(--muted);font-size:18px}
+  .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;border:1px solid var(--line)}
+  .btn-primary{background:var(--accent);color:#08111f;border-color:transparent}
+  .btn-ghost{background:var(--panel);color:var(--fg)}
+  .btn-ghost:hover{border-color:var(--accent);text-decoration:none}
+  .hint{margin-top:12px;color:var(--muted);font-size:13px}
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 10px}
+  h2 small{color:var(--muted);font-weight:500;font-size:14px;margin-left:8px}
+  .lead{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:16px;color:var(--accent2)}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  figure{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:8px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border-radius:var(--radius);overflow:hidden}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--panel2);color:var(--muted);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px}
+  .donate{display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .donate img{width:200px;height:auto;border-radius:10px;background:#fff;padding:6px}
+  .tag-ok{color:var(--accent2);font-weight:700}
+  .tag-warn{color:var(--warn);font-weight:700}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+  ul.tight{margin:8px 0 0;padding-left:22px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Logic<span>Lab</span><span class="ver">4.1.0</span></div>
+    <p class="tagline">拖拽搭电路 · 4 值逻辑（0 / 1 / X / Z）实时仿真 · 真值表 ⇄ 电路双向 · 一键验证闭环 · 导出可综合 Verilog</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/HollowCyan/LogicLab/releases">下载 Windows 绿色版</a>
+      <a class="btn btn-ghost" href="#video">看 37 秒宣传片</a>
+      <a class="btn btn-ghost" href="#examples">看 19 个示例</a>
+    </div>
+    <p class="hint">Windows 10/11 x64 实机验证 · 解压即用，无需安装，不写注册表 · 仅依赖 PySide6</p>
+  </div>
+</header>
+
+<section id="video" style="border-top:none;padding-top:8px">
+  <div class="wrap">
+    <h2>37 秒看懂 LogicLab <small>1080p · 真实界面录制</small></h2>
+    <p class="lead">拖拽搭电路、电平实时变色、4 位计数器逐拍跳变、真值表一键生成电路、导出可综合 Verilog——全部画面来自实机。</p>
+    <figure style="max-width:920px;margin:0 auto">
+      <a href="https://hollowcyan.github.io/LogicLab/assets/video/logiclab-promo.mp4"><img src="https://hollowcyan.github.io/LogicLab/assets/video/logiclab-promo-cover.png" alt="LogicLab 宣传片封面"></a>
+      <figcaption>▶ <a href="https://hollowcyan.github.io/LogicLab/assets/video/logiclab-promo.mp4">播放 / 下载 1080p 宣传片（MP4，37 秒）</a> · <a href="https://hollowcyan.github.io/LogicLab/assets/video/logiclab-promo-vertical.mp4">竖屏版</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>界面一览</h2>
+    <p class="lead">左侧元件栏、中间画布、右侧属性栏与状态栏，电平用颜色区分（1 绿 / 0 灰 / X 黄 / Z 蓝）。</p>
+    <div class="shots">
+      <figure><img src="https://hollowcyan.github.io/LogicLab/assets/screenshots/screenshot-light.png" alt="浅色主题，全加器"><figcaption>浅色主题 · 全加器</figcaption></figure>
+      <figure><img src="https://hollowcyan.github.io/LogicLab/assets/screenshots/screenshot-dark.png" alt="深色主题，4 位计数器"><figcaption>深色主题 · 4 位计数器</figcaption></figure>
+      <figure><img src="https://hollowcyan.github.io/LogicLab/assets/screenshots/screenshot-truth-table.png" alt="真值表与最简表达式"><figcaption>真值表 / 逻辑表达式（含无关项 X）</figcaption></figure>
+      <figure><img src="https://hollowcyan.github.io/LogicLab/assets/screenshots/screenshot-waveform.png" alt="波形窗口"><figcaption>波形查看器</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>核心能力</h2>
+    <div class="grid">
+      <div class="card"><h3>4 值逻辑内核</h3><p>C++ 引擎（C ABI）以 0/1/X/Z 求值，三态门、未接输入、未知传播都符合真实语义。</p></div>
+      <div class="card"><h3>组合 + 时序</h3><p>与或非、异或同或、缓冲、常数、三态、MUX、七段、DFF/SR/JK 与时钟；按时钟拍推进。</p></div>
+      <div class="card"><h3>真值表 → 电路</h3><p>Quine–McCluskey 最简 SOP（含无关项与 XOR/XNOR 识别）一键落成布局电路，也可反向回读表达式。</p></div>
+      <div class="card"><h3>一键验证闭环</h3><p>规格/网表 → 内核逐行仿真 → 比对 → 写出 Markdown + 自包含 HTML 报告，反例逐行可见。</p></div>
+      <div class="card"><h3>可综合 Verilog</h3><p>结构化网表（primitive / assign / always）+ 自检 testbench，确定性命名，模块头端口规范。</p></div>
+      <div class="card"><h3>工程与体验</h3><p>全量撤销、未保存保护、60 秒自动恢复、最近文件、深浅主题、网格吸附。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <h2>19 个自带参考输出的示例 <small>一键自检：19 个示例全部通过</small></h2>
+    <p class="lead">每个示例都有 golden 参考输出，可用「帮助 → 示例自检」或 <code>python -m logiclab --selftest</code> 一次验证。</p>
+    <table>
+      <tr><th>组合逻辑</th><th>时序逻辑</th></tr>
+      <tr>
+        <td>半加器、全加器、2 选 1、4 选 1、2-4 译码器、1 位比较器、奇偶校验、多数表决、优先编码器 4→2、1 位 ALU、三态总线、七段译码</td>
+        <td>DFF 采样、T 触发器 2 分频、4 位计数器、4 位移位寄存器、1101 序列检测、交通灯 FSM、4 位计数+七段显示</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section id="bench">
+  <div class="wrap">
+    <h2>性能实测 <small>Windows 11 x64 · Python 3.13.5 · 内核 4.1.0</small></h2>
+    <p class="lead">链式缓冲电路，<code>python tools/bench.py</code> 本机实测：</p>
+    <table>
+      <tr><th>门数</th><th>编译 (ms)</th><th>组合求值 (ms)</th><th>单拍 tick (ms)</th><th>快照·C 批量 (ms)</th></tr>
+      <tr><td>502</td><td>0.059</td><td>0.004</td><td>0.004</td><td>0.001</td></tr>
+      <tr><td>1002</td><td>0.113</td><td>0.007</td><td>0.007</td><td>0.001</td></tr>
+      <tr><td>2002</td><td>0.221</td><td>0.013</td><td>0.014</td><td>0.001</td></tr>
+      <tr><td>5002</td><td>0.566</td><td>0.058</td><td>0.057</td><td>0.002</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>下载与安装</h2>
+    <pre><code>1. 下载 LogicLab-4.1.0-win64.zip 与 .sha256
+2. Get-FileHash .\LogicLab-4.1.0-win64.zip -Algorithm SHA256   # 与 .sha256 比对
+3. 解压到任意目录（无需安装、无需管理员权限）
+4. 双击 LogicLab.exe</code></pre>
+    <p class="lead">卸载：关闭程序后删除该目录；彻底清理再删除 <code>%APPDATA%\LogicLab</code>。</p>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn btn-primary" href="https://github.com/HollowCyan/LogicLab/releases">前往 Release 下载</a>
+      <a class="btn btn-ghost" href="https://github.com/HollowCyan/LogicLab#readme">查看完整 README</a>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <h2>平台支持</h2>
+    <table>
+      <tr><th>平台</th><th>状态</th><th>说明</th></tr>
+      <tr><td>Windows 10/11 x64</td><td class="tag-ok">✅ 实机验证</td><td>内核构建、pytest、自检、PyInstaller 打包、安装/卸载均实机验证</td></tr>
+      <tr><td>Linux x64</td><td class="tag-warn">⚠️ 仅 CI</td><td>仅 CI 构建与测试配置，本机未实机运行</td></tr>
+      <tr><td>macOS</td><td class="tag-warn">⚠️ 仅 CI</td><td>仅 CI 构建与测试配置，本机未实机运行</td></tr>
+    </table>
+    <h2 style="margin-top:30px">已知限制</h2>
+    <ul class="tight">
+      <li>界面支持简体中文 / English 实时切换，示例名称与画布内元件标签保留中文；</li>
+      <li>时序仿真为门级 / 单位延迟模型，非真实器件时序；</li>
+      <li>综合器面向教学化简（≤8 输入最简 SOP，超出回退规范 SOP）；</li>
+      <li>不覆盖模拟/混合信号，不含 PCB / 芯片级流程；</li>
+      <li>未签名产物可能被杀毒软件误报，请核对 SHA256。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="donate">
+  <div class="wrap">
+    <h2>支持作者</h2>
+    <div class="donate">
+      <img src="https://hollowcyan.github.io/LogicLab/assets/donate/wechat-pay.png" alt="微信赞赏码">
+      <div>
+        <p class="lead" style="margin-bottom:8px">如果 LogicLab 对你有帮助，欢迎打赏支持持续维护（金额随意）。</p>
+        <p>作者邮箱：<a href="mailto:fly_space_why@163.com">fly_space_why@163.com</a><br>
+           功能建议、bug 反馈、教学使用问题都欢迎来信。</p>
+        <p style="color:var(--muted);font-size:13px">许可：MIT License © 2026 LogicLab Team</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    LogicLab 4.1.0 · 可视化数字逻辑仿真与教学平台 ·
+    <a href="https://github.com/HollowCyan/LogicLab">项目主页</a>
+  </div>
+</footer>
+
+</body>
+</html>

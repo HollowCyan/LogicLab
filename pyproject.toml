@@ -1,0 +1,110 @@
+# pyproject.toml - LogicLab 4.0 packaging configuration
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logiclab"
+version = "4.1.0"
+description = "LogicLab - 可视化数字逻辑仿真与教学平台（4 值逻辑 / 真值表综合 / Verilog 导出）"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "LogicLab Team"}]
+keywords = ["logic", "circuit", "simulator", "digital", "education", "verilog", "truth-table"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+dependencies = [
+    "PySide6>=6.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+logiclab = "logiclab.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/HollowCyan/LogicLab"
+Documentation = "https://github.com/HollowCyan/LogicLab#readme"
+Repository = "https://github.com/HollowCyan/LogicLab"
+"Release Notes" = "https://github.com/HollowCyan/LogicLab/releases"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+logiclab = [
+    "_bin/*.dll",
+    "_bin/*.so",
+    "_bin/*.dylib",
+    "assets/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["logiclab"]
+branch = false
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM"]
+# 4.1.0：以下规则为历史代码风格或"故意保留"的写法，关闭以免噪声掩盖真缺陷：
+#   E702  多条语句用分号（constants 表格化声明，可读性更好）
+#   F841  未使用的局部变量（绘制/解析过程中的中间量，无副作用）
+#   B007  循环变量未使用（遍历 gadget 集合只需要次数/顺序）
+#   B905  zip 未显式 strict（两侧长度由上游保证）
+#   E741  变量名 l（既有绘图代码）
+#   N814/N818/N801 常量/异常命名（内部实现，非公共 API）
+#   SIM105/SIM108/SIM201/UP031/C405 纯风格偏好
+ignore = [
+    "E501", "E702", "F841", "B007", "B905", "E741",
+    "N802", "N803", "N806", "N814", "N818",
+    "SIM105", "SIM108", "SIM201", "UP031", "C405",
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]

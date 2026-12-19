@@ -1,0 +1,5 @@
+# Insert the Host half of this bundle; the browser half is bound through
+# `dsh.client` in package.json and shipped as ./client.js.
+- insert:
+    - id: hero-hammer-sickle
+      name: '@local/hero-hammer-sickle'

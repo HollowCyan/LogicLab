@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>半加器冒烟</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;margin:0;padding:24px;background:#f6f7f9;color:#1f2328}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:24px 0 8px}
+.wrap{max-width:980px;margin:0 auto;background:#fff;border:1px solid #d8dde3;border-radius:10px;padding:24px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;color:#fff;letter-spacing:.04em}
+.badge.pass{background:#1a7f37}.badge.fail{background:#cf222e}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{border:1px solid #d8dde3;padding:6px 8px;text-align:left}
+th{background:#eef1f4;font-weight:600}
+tr.pass td.status{color:#1a7f37;font-weight:700}tr.fail td.status{color:#cf222e;font-weight:700}
+tr.skip td.status{color:#9a6700;font-weight:700}
+code{font-family:Consolas,"Courier New",monospace;background:#f0f2f4;padding:1px 4px;border-radius:4px}
+ul.errors li{color:#cf222e}
+.meta{color:#57606a;font-size:12px;margin-top:20px}
+</style>
+</head><body><div class="wrap">
+<h1>半加器冒烟</h1>
+<span class="badge pass">PASS</span>
+<h2>概览</h2><table><tr><th>项目</th><th>数值</th></tr>
+<tr><td>来源</td><td>规格真值表</td></tr>
+<tr><td>内核版本</td><td>4.1.0</td></tr>
+<tr><td>输入数</td><td>2</td></tr>
+<tr><td>输出数</td><td>2</td></tr>
+<tr><td>门数</td><td>6</td></tr>
+<tr><td>连线数</td><td>6</td></tr>
+<tr><td>关键路径（门）</td><td>3</td></tr>
+<tr><td>真值表行数</td><td>4</td></tr>
+<tr><td>比对行数</td><td>4</td></tr>
+<tr><td>无关项行数</td><td>0</td></tr>
+<tr><td>不一致行数</td><td>0</td></tr>
+<tr><td>耗时（ms）</td><td>2.79</td></tr>
+</table>
+<h2>最简表达式</h2><ul>
+<li><code>S = A ^ B</code></li>
+<li><code>C = A &amp; B</code></li>
+</ul>
+<h2>证据（逐行比对）</h2><table><tr><th>#</th><th>输入</th><th>期望</th><th>实际</th><th>结果</th></tr>
+<tr class="pass"><td>1</td><td>00</td><td>00</td><td>00</td><td class="status">PASS</td></tr>
+<tr class="pass"><td>2</td><td>01</td><td>10</td><td>10</td><td class="status">PASS</td></tr>
+<tr class="pass"><td>3</td><td>10</td><td>10</td><td>10</td><td class="status">PASS</td></tr>
+<tr class="pass"><td>4</td><td>11</td><td>01</td><td>01</td><td class="status">PASS</td></tr>
+</table>
+<div class="meta">由 LogicLab 报告流水线自动生成（无 GUI / 纯 ctypes 内核）。</div>
+</div></body></html>

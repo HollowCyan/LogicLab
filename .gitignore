@@ -1,0 +1,53 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+
+# ---- 测试 / 静态检查缓存 ----
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+
+# ---- 构建产物 ----
+build/
+build-*/
+dist/
+*.o
+*.obj
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+src/logiclab/_bin/
+*.spec.bak
+
+# ---- 运行时 / 本地产物 ----
+recovery/
+*.logiclab.bak
+*.log
+*.zip
+*.sha256
+nul
+test.vcd
+vc_test/
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 保留：文档与素材必须入库 ----
+!docs/
+!assets/
+!assets/**

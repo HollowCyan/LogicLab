@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "gates": [
+    {
+      "type": 7,
+      "x": 40.0,
+      "y": 40.0,
+      "label": "A",
+      "value": "0"
+    },
+    {
+      "type": 7,
+      "x": 40.0,
+      "y": 120.0,
+      "label": "B",
+      "value": "0"
+    },
+    {
+      "type": 8,
+      "x": 760.0,
+      "y": 40.0,
+      "label": "S"
+    },
+    {
+      "type": 5,
+      "x": 340.0,
+      "y": 40.0,
+      "label": "XOR",
+      "n_inputs": 2
+    },
+    {
+      "type": 8,
+      "x": 760.0,
+      "y": 140.0,
+      "label": "C"
+    },
+    {
+      "type": 0,
+      "x": 340.0,
+      "y": 140.0,
+      "label": "AND",
+      "n_inputs": 2
+    }
+  ],
+  "wires": [
+    {
+      "src": 0,
+      "src_pin": 0,
+      "dst": 3,
+      "dst_pin": 0
+    },
+    {
+      "src": 1,
+      "src_pin": 0,
+      "dst": 3,
+      "dst_pin": 1
+    },
+    {
+      "src": 3,
+      "src_pin": 0,
+      "dst": 2,
+      "dst_pin": 0
+    },
+    {
+      "src": 0,
+      "src_pin": 0,
+      "dst": 5,
+      "dst_pin": 0
+    },
+    {
+      "src": 1,
+      "src_pin": 0,
+      "dst": 5,
+      "dst_pin": 1
+    },
+    {
+      "src": 5,
+      "src_pin": 0,
+      "dst": 4,
+      "dst_pin": 0
+    }
+  ]
+}
